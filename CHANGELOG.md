@@ -2,7 +2,7 @@
 
 Formatet följer [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/), versionsnumren [Semantic Versioning](https://semver.org/lang/sv/).
 
-## Ej utgivet
+## [0.1.1] – 2026-12-06 – en visare, CORS och kodanalys
 
 - **README säger att pluginet är en visare.** Man kan inte rita i det: planerna ritas i QGIS-pluginet Rita Detaljplan, och
   Hajk-pluginet (som heter *Detaljplaner* i Hajk) visar de färdiga planerna. Efter synpunkter i Hajks ärende
