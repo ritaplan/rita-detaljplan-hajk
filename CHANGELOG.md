@@ -2,7 +2,7 @@
 
 Formatet följer [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/), versionsnumren [Semantic Versioning](https://semver.org/lang/sv/).
 
-## Ej utgivet
+## [0.1.2] – 2026-12-07 – tangentbordet och skärmläsare
 
 - **Tangentbordet:** Enter visar planen mitt i kartan när kartan har fokus (Hajk flyttar kartan med piltangenterna). Samma
   villkor gäller som för ett klick: fönstret är öppet eller något av lagren i `layerIds` syns. Texten i det tomma fönstret
