@@ -1,12 +1,22 @@
 import { Box, Button, Link, Typography } from "@mui/material";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import { visuallyHidden } from "@mui/utils";
 
 import { formatDate, isHttpUrl, parseJson } from "../utils";
 
 function extension(url) {
   return (/\.([a-z0-9]{2,4})(?:[?#]|$)/i.exec(url || "") ||
     [])[1]?.toUpperCase();
+}
+
+// Länkarna öppnas i en ny flik: skärmläsare får veta det (ikonen syns bara för seende).
+function NewTab() {
+  return (
+    <Box component="span" sx={visuallyHidden}>
+      {" (öppnas i en ny flik)"}
+    </Box>
+  );
 }
 
 function meta(doc) {
@@ -42,6 +52,7 @@ function MainDocument({ doc }) {
             {meta(doc)}
           </Typography>
         )}
+        <NewTab />
       </Box>
     </Button>
   );
@@ -83,6 +94,7 @@ function Documents({ plan }) {
                 variant="body2"
               >
                 {doc.namn || "Handling"}
+                <NewTab />
               </Link>
               {meta(doc) && (
                 <Typography

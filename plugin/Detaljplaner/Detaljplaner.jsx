@@ -66,9 +66,26 @@ function Detaljplaner(props) {
         }
       }
     };
+    // Tangentbordet: Enter när kartan har fokus visar planen mitt i kartan (Hajk flyttar redan kartan med piltangenterna).
+    const target = map.getTargetElement();
+    const onKey = (event) => {
+      if (event.key !== "Enter" || event.target !== target || event.repeat) {
+        return;
+      }
+      const size = map.getSize();
+      if (!size) return;
+      event.preventDefault();
+      onClick({
+        coordinate: map.getView().getCenter(),
+        pixel: [size[0] / 2, size[1] / 2],
+      });
+    };
+
     map.on("singleclick", onClick);
+    target?.addEventListener("keydown", onKey);
     return () => {
       map.un("singleclick", onClick);
+      target?.removeEventListener("keydown", onKey);
       model.destroy();
     };
   }, [app, enqueueSnackbar, map, model]);

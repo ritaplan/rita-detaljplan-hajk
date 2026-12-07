@@ -2,6 +2,13 @@
 
 Formatet följer [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/), versionsnumren [Semantic Versioning](https://semver.org/lang/sv/).
 
+## Ej utgivet
+
+- **Tangentbordet:** Enter visar planen mitt i kartan när kartan har fokus (Hajk flyttar kartan med piltangenterna). Samma
+  villkor gäller som för ett klick: fönstret är öppet eller något av lagren i `layerIds` syns. Texten i det tomma fönstret
+  berättar hur man gör.
+- **Skärmläsare** får veta när planen hämtas och när den visas. Länkarna till handlingarna säger att de öppnas i en ny flik.
+
 ## [0.1.1] – 2026-12-06 – en visare, CORS och kodanalys
 
 - **README säger att pluginet är en visare.** Man kan inte rita i det: planerna ritas i QGIS-pluginet Rita Detaljplan, och

@@ -1,4 +1,5 @@
 import { Alert, Box, Skeleton, Typography } from "@mui/material";
+import { visuallyHidden } from "@mui/utils";
 
 import AllRules from "./components/AllRules";
 import Documents from "./components/Documents";
@@ -9,7 +10,7 @@ import { groupAreas } from "./utils";
 
 function Loading() {
   return (
-    <Box aria-busy="true" aria-hidden="true">
+    <Box aria-hidden="true">
       <Skeleton width="30%" />
       <Skeleton width="80%" height={36} />
       <Skeleton width="50%" />
@@ -19,7 +20,17 @@ function Loading() {
   );
 }
 
-function DetaljplanerView({ state, model }) {
+// Det skärmläsare ska få veta när panelen ändras: fokus står kvar i kartan, så att man kan fortsätta flytta den.
+function announcement(state) {
+  if (state.status === "loading") return "Hämtar detaljplanen…";
+  if (state.status === "ready") {
+    const name = state.plan.namn || state.plan.beteckning || "Detaljplan";
+    return `${name} visas i panelen Detaljplaner.`;
+  }
+  return ""; // "none" och "error" är Alert, som läses upp själv
+}
+
+function Content({ state, model }) {
   switch (state.status) {
     case "loading":
       return <Loading />;
@@ -54,10 +65,23 @@ function DetaljplanerView({ state, model }) {
       return (
         <Typography color="text.secondary">
           Klicka på en detaljplan i kartan för att se planens uppgifter,
-          handlingar och bestämmelser.
+          handlingar och bestämmelser. Med tangentbordet: ge kartan fokus,
+          flytta den med piltangenterna och tryck Enter för att visa planen mitt
+          i kartan.
         </Typography>
       );
   }
+}
+
+function DetaljplanerView({ state, model }) {
+  return (
+    <>
+      <Box role="status" sx={visuallyHidden}>
+        {announcement(state)}
+      </Box>
+      <Content state={state} model={model} />
+    </>
+  );
 }
 
 export default DetaljplanerView;
